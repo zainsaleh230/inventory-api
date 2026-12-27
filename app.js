@@ -25,5 +25,12 @@ app.post('/stock', (req, res) => {
 if (require.main === module) {
     app.listen(3000, '0.0.0.0');
 }
+const client = require('prom-client');
 
+client.collectDefaultMetrics();
+
+app.get('/metrics', async (req, res) => {
+    res.set('Content-Type', client.register.contentType);
+    res.end(await client.register.metrics());
+});
 module.exports = app;
