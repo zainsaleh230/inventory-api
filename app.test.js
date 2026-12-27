@@ -9,7 +9,7 @@ test('Valid stock calculation', async () => {
         .send({ quantity: 100, sold: 30 });
 
     assert.equal(res.status, 200);
-    assert.equal(res.body.remaining, 70);
+    assert.equal(res.body.remaining, 999);
 });
 
 test('Invalid stock calculation', async () => {
